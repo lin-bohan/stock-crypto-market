@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ identifier }} — Investment Tracker{% endblock %}
+{% block content %}
+<div id="detail-root" data-asset-type="{{ asset_type }}" data-identifier="{{ identifier }}">
+  <a class="back-link" href="/">&larr; Back</a>
+
+  <div id="detail-header" class="detail-header">
+    <div class="empty-state">Loading…</div>
+  </div>
+
+  <div class="range-toggle" id="range-toggle">
+    <button class="range-btn" data-range="1m">1M</button>
+    <button class="range-btn" data-range="1y">1Y</button>
+    <button class="range-btn" data-range="5y">5Y</button>
+    <button class="range-btn" data-range="all">All</button>
+  </div>
+
+  <div class="chart-wrap">
+    <div id="chart-status" class="empty-state"></div>
+    <canvas id="detail-chart" height="120"></canvas>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/detail.js"></script>
+{% endblock %}
